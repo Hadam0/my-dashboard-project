@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kwailty – Food Delivery</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* ── Reset ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #0f0c29;
+    }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 20px 60px;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(226,56,69,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(120,80,255,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(255,140,60,0.10) 0%, transparent 50%),
+        linear-gradient(135deg, #0f0c29 0%, #1a1040 40%, #24243e 100%);
+    }
+
+    /* Dot grid overlay */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* ── Blobs ───────────────────────────────────────── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: #e23845;
+      top: -120px;
+      left: -100px;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: #7c4dff;
+      bottom: -80px;
+      right: -80px;
+    }
+
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #ff8c3c;
+      top: 40%;
+      left: 60%;
+      opacity: 0.12;
+    }
+
+    /* ── Navbar ──────────────────────────────────────── */
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: "Poppins", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      color: #e23845;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: #e23845;
+      color: #ffffff !important;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: #c42f3c !important;
+      opacity: 1;
+    }
+
+    /* ── Hero content ────────────────────────────────── */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(226,56,69,0.15);
+      border: 1px solid rgba(226,56,69,0.35);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f87181;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: #e23845;
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span {
+      color: #e23845;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.50);
+      line-height: 1.75;
+      max-width: 460px;
+      margin: 0 auto 36px;
+    }
+
+    /* ── Stats ───────────────────────────────────────── */
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: "Poppins", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.40);
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ── Card ────────────────────────────────────────── */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      padding: 36px 32px 40px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 8px 24px rgba(0,0,0,0.30),
+        0 32px 80px rgba(0,0,0,0.40);
+    }
+
+    .card-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      color: #9d9d9d;
+      margin-bottom: 22px;
+    }
+
+    /* ── Label row ───────────────────────────────────── */
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .label-row .line {
+      flex: 1;
+      height: 1px;
+      background: #e8e8e8;
+    }
+
+    .label-row .section-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #ababab;
+      white-space: nowrap;
+    }
+
+    /* ── Search bar ──────────────────────────────────── */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid #797a7d;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: #2b3141;
+      box-shadow: 0 0 0 4px rgba(43,49,65,0.08);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9d9d9d;
+      min-width: 0;
+      caret-color: #e23845;
+    }
+
+    .search-input::placeholder {
+      color: #b8b8b8;
+      font-weight: 500;
+    }
+
+    .search-input:not(:placeholder-shown) {
+      color: #1a1a1a;
+    }
+
+    .search-divider {
+      display: block;
+      width: 1px;
+      height: 22px;
+      background: #d4d4d4;
+      flex-shrink: 0;
+    }
+
+    .mic-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .mic-button:hover {
+      background: #f3f3f3;
+    }
+
+    .mic-button:hover svg path {
+      fill: #555555;
+      transition: fill 0.15s ease;
+    }
+
+    /* ── Filter chips ────────────────────────────────── */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1a1a1a;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+      transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: #c0c0c0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+    }
+
+    .chip.active {
+      background: #fff0f1;
+      border-color: #e23845;
+      color: #e23845;
+    }
+
+    .chip-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .chip-icon span {
+      display: block;
+      width: 10px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    /* ── Result count ────────────────────────────────── */
+    .result-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ababab;
+      letter-spacing: 0.3px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .navbar { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .stats-row { gap: 24px; }
+    }
+
+    @media (max-width: 540px) {
+      .card { border-radius: 20px; padding: 28px 20px 32px; }
+      .stats-row { gap: 16px; }
+      .stat-number { font-size: 18px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+
+    <!-- Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo">kwailty<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Restaurants</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#" class="nav-cta">Sign up</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero text -->
+    <div class="hero-content">
+      <div class="hero-badge">🍔 Order food online</div>
+      <h1 class="hero-title">
+        Hungry? We've got<br />
+        <span>195 restaurants</span> for you
+      </h1>
+      <p class="hero-subtitle">
+        Discover the best food from restaurants near you.
+        Fast delivery, great taste — right to your door.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">195+</div>
+          <div class="stat-label">Restaurants</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">30min</div>
+          <div class="stat-label">Avg Delivery</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search card -->
+    <div class="card">
+
+      <h2 class="card-title">Find your meal</h2>
+      <p class="card-subtitle">📍 Lagos, Nigeria · 195 restaurants near you</p>
+
+      <div class="label-row">
+        <span class="line"></span>
+        <span class="section-label">What's on your mind?</span>
+        <span class="line"></span>
+      </div>
+
+      <!-- Search bar -->
+      <div class="search-bar">
+        <span class="search-icon">
+          <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12.5 11h-.79l-.28-.27A6.471 6.471 0 0 0 13 6.5 6.5 6.5 0 1 0 6.5 13c1.61 0
+                 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L17.49 16 12.5 11zm-6 0C4.01 11 2 8.99
+                 2 6.5S4.01 2 6.5 2 11 4.01 11 6.5 8.99 11 6.5 11z"
+              fill="#9D9D9D" />
+          </svg>
+        </span>
+
+        <input type="text" class="search-input"
+          placeholder="Restaurant name or Dish......" />
+
+        <span class="search-divider"></span>
+
+        <button class="mic-button" aria-label="Voice search">
+          <svg width="14" height="20" viewBox="0 0 13 19" fill="none">
+            <path d="M6.5 12a3 3 0 0 0 3-3V3a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="#9D9D9D" />
+            <path d="M10.5 9a4 4 0 0 1-8 0H1a5.5 5.5 0 0 0 5 5.47V17H4v1.5h5V17H7v-2.53A5.5
+                     5.5 0 0 0 12 9h-1.5z" fill="#9D9D9D" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter chips -->
+      <div class="chips-row">
+
+        <button class="chip" onclick="this.classList.toggle('active')">
+          <span class="chip-icon"><span></span><span></span></span>
+          Sort
+          <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style="opacity:0.6">
+            <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="chip" onclick="this.classList.toggle('active')">Nearest</button>
+        <button class="chip" onclick="this.classList.toggle('active')">Rating 4.0+</button>
+        <button class="chip" onclick="this.classList.toggle('active')">Pure Veg</button>
+
+      </div>
+
+      <p class="result-count">195 restaurants deliver to you</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Search</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ── Reset ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Page wrapper ────────────────────────────────── */
+    .page {
+      width: 100%;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Search wrapper ──────────────────────────────── */
+    .search-wrapper {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── Label ───────────────────────────────────────── */
+    .search-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #ababab;
+      text-align: center;
+    }
+
+    /* ── Divider lines beside label ──────────────────── */
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .label-row .line {
+      flex: 1;
+      height: 1px;
+      background: #cbc8c8;
+    }
+
+    /* ── Search bar ──────────────────────────────────── */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #797a7d;
+      border-radius: 12px;
+      padding: 11px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: #2b3141;
+      box-shadow: 0 0 0 3px rgba(43, 49, 65, 0.08);
+    }
+
+    /* ── Search icon ─────────────────────────────────── */
+    .search-icon {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Input ───────────────────────────────────────── */
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9d9d9d;
+      min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: #9d9d9d;
+    }
+
+    .search-input:not(:placeholder-shown) {
+      color: #1a1a1a;
+    }
+
+    /* ── Divider ─────────────────────────────────────── */
+    .search-divider {
+      display: block;
+      width: 1px;
+      height: 22px;
+      background: #d4d4d4;
+      flex-shrink: 0;
+    }
+
+    /* ── Mic button ──────────────────────────────────── */
+    .mic-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .mic-button:hover {
+      background: #f0f0f0;
+    }
+
+    .mic-button:hover svg path {
+      fill: #555555;
+      transition: fill 0.15s ease;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 480px) {
+      .search-wrapper {
+        max-width: 100%;
+      }
+
+      .search-input {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="search-wrapper">
+
+      <!-- Label with side lines -->
+      <div class="label-row">
+        <span class="line"></span>
+        <p class="search-label">What's on your mind?</p>
+        <span class="line"></span>
+      </div>
+
+      <!-- Search bar -->
+      <div class="search-bar">
+
+        <!-- Search icon -->
+        <span class="search-icon">
+          <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12.5 11h-.79l-.28-.27A6.471 6.471 0 0 0 13 6.5 6.5 6.5 0 1 0 6.5 13c1.61 0
+                 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L17.49 16 12.5 11zm-6 0C4.01 11 2 8.99
+                 2 6.5S4.01 2 6.5 2 11 4.01 11 6.5 8.99 11 6.5 11z"
+              fill="#9D9D9D"
+            />
+          </svg>
+        </span>
+
+        <!-- Text input -->
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Restaurant name or Dish......"
+        />
+
+        <!-- Vertical divider -->
+        <span class="search-divider"></span>
+
+        <!-- Mic button -->
+        <button class="mic-button" aria-label="Voice search">
+          <svg width="14" height="20" viewBox="0 0 13 19" fill="none">
+            <path
+              d="M6.5 12a3 3 0 0 0 3-3V3a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"
+              fill="#9D9D9D"
+            />
+            <path
+              d="M10.5 9a4 4 0 0 1-8 0H1a5.5 5.5 0 0 0 5 5.47V17H4v1.5h5V17H7v-2.53A5.5
+                 5.5 0 0 0 12 9h-1.5z"
+              fill="#9D9D9D"
+            />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
